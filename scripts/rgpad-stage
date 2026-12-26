@@ -1,0 +1,16 @@
+#!/bin/sh
+# Stage only the fixed USB helper in a small private tmpfs. No daemon.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+umask 077
+dir=/var/run/rgpad-bin
+[ "${1:-}" = start ] || exit 0
+mkdir -p "$dir"
+if ! grep -q "^rgpad-bin $dir tmpfs " /proc/mounts; then
+    mount -t tmpfs -o nodev,size=256k,mode=0755 rgpad-bin "$dir"
+fi
+install -m 600 /media/data/.rgpad-usb/rgpad-usb "$dir/new"
+chown root:admin "$dir/new"
+chmod 4750 "$dir/new"
+mv -f "$dir/new" "$dir/rgpad-usb"

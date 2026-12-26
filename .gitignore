@@ -1,0 +1,6 @@
+/.tools/
+/.local-archive/
+/build/
+/dist/
+.DS_Store
+__pycache__/

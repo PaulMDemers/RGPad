@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=RGPad
+Comment=USB gamepad for computers and original Xbox
+Exec=rgpad
+Icon=rgpad
+Type=Application
+Categories=applications;
+Terminal=false
